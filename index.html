@@ -173,7 +173,7 @@ table tr{transition:background .2s}tbody tr:hover,tr:hover{background:rgba(236,7
 a:focus-visible,button:focus-visible{outline:3px solid rgba(236,72,153,.55);outline-offset:3px;border-radius:8px}
 @media(max-width:760px){.hero{gap:28px}section{padding:48px 0}.btn{padding:14px 20px}}
 @media(prefers-reduced-motion:reduce){.hero img,.marquee-track,.badge .pulse{animation:none}.reveal{filter:none}}
-</style></head><body>
+</style><style>/* speed fix */ .hero img{opacity:1!important;visibility:visible!important;animation:none!important} @media(max-width:760px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important} .cursor-glow{display:none!important}}</style></head><body>
 <div id="cursor-glow" aria-hidden="true"></div><div id="cursor-dot" aria-hidden="true"></div>
 <div id="scroll-progress" aria-hidden="true"></div>
 <header><div class="wrap"><nav><b>Asad Ullah</b><div><a href="#skills">Skills</a><a href="#social">Social Media</a><a href="#work">Work</a><a href="#glowpaw">GlowPaw</a><a href="#video">Video Editing</a><a href="#certificates">Certificates</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav></div></header>
@@ -185,7 +185,7 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(236,72,153,.55);outl
 <div class="chips" aria-label="Top skills"><span class="chip hot">Social Media Management</span><span class="chip hot">Video Editing</span><span class="chip hot">SEO</span><span class="chip hot">Customized Website Creation</span><span class="chip hot">Bringing Buyers</span><span class="chip hot">Bringing Clients</span><span class="chip">Amazon / Shopify VA</span><span class="chip">Medical Billing</span><span class="chip">Excel / Office</span><span class="chip">Safety</span></div><div class="marquee" aria-hidden="true"><div class="marquee-track">Video Editing ✦ Social Media ✦ Websites ✦ Shopify ✦ SEO ✦ Bringing Sales ✦ Video Editing ✦ Social Media ✦ Websites ✦ Shopify ✦ SEO ✦ Bringing Sales ✦ </div></div>
 <p><strong>Task-first:</strong> give me one small task or sample first — judge the work, then hire.</p>
 <div style="margin-top:18px"><a class="btn wa" href="https://wa.me/923105455136" target="_blank" rel="noopener">💬 WhatsApp Me</a><a class="btn mail" href="mailto:drherocute212345@gmail.com">📧 Email Me</a><a class="btn ghost" href="#certificates">92 Certificates</a></div>
-</div><div><img decoding="async" src="assets/asad-photo.png" alt="Asad Ullah professional photo"></div></section>
+</div><div><img fetchpriority="high" decoding="async" width="300" height="300" src="assets/asad-photo.png" alt="Asad Ullah professional photo"></div></section>
 
 <section class="reveal"><div class="stats">
 <div class="stat"><b>92</b>Certificates</div><div class="stat"><b>5 yrs</b>E-Commerce</div><div class="stat"><b>4 yrs</b>Video Editing</div><div class="stat"><b>1 yr</b>Medical Billing</div><div class="stat"><b>C2</b>English EF SET 95/100</div>
@@ -379,7 +379,7 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(236,72,153,.55);outl
       .from(".hero .tag", {y:24, autoAlpha:0, duration:.65}, "-=.45")
       .from(".hero .chip", {y:16, autoAlpha:0, duration:.45, stagger:.045}, "-=.35")
       .from(".hero .btn", {y:18, autoAlpha:0, duration:.5, stagger:.08}, "-=.25")
-      .from(".hero img", {scale:.88, autoAlpha:0, duration:.9, ease:"back.out(1.5)"}, "-=.75")
+      .from(".hero img", {scale:.96, duration:.5, ease:"power2.out"}, "-=.75")
       .add(function(){ document.querySelector(".hero").classList.add("visible"); });
 
     // Section reveals, once, in page order.
