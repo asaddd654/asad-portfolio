@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asaddd654.github.io/asad-portfolio/sitemap.xml
