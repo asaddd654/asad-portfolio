@@ -132,13 +132,54 @@ h2 span{background:linear-gradient(90deg,#db2777,#a855f7,#ec4899);background-siz
 main,footer{position:relative;z-index:2}
 @media(max-width:760px){#cursor-glow,#cursor-dot{display:none}.card,.stat,.gallery figure{backdrop-filter:blur(12px)}}
 @media(prefers-reduced-motion:reduce){body{animation:none}#cursor-glow,#cursor-dot{display:none}}
+
+/* Premium touch layer 16Dec2026 — Apple/Stripe/Linear/Airbnb/Awwwards research */
+::selection{background:#ec4899;color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#ffe4ef}::-webkit-scrollbar-thumb{background:linear-gradient(#ec4899,#8b5cf6);border-radius:99px}
+html{scroll-padding-top:90px}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px}
+section{padding:clamp(48px,7vw,84px) 0}
+h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h3{letter-spacing:-.01em}
+.tag{font-size:clamp(17px,2vw,20px);line-height:1.65;max-width:34em}
+.sub{font-size:17px;max-width:42em}
+.hero{padding:clamp(56px,8vw,96px) 0 clamp(40px,6vw,64px);gap:48px}
+.hero img{width:min(300px,80vw);height:min(300px,80vw);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.badge .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid rgba(236,72,153,.25);padding:14px 0;margin:8px 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:inline-block;animation:marquee 26s linear infinite;font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase;color:#9d2468}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.card,.stat,.gallery figure{border-radius:20px}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#ec4899,#8b5cf6,#3b82f6);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.grid .card:nth-child(3n+2){transition-delay:.05s}.grid .card:nth-child(3n){transition-delay:.1s}
+.btn{box-shadow:0 10px 24px rgba(236,72,153,.22)}
+.btn:active{transform:scale(.97)}
+.chip{transition:.25s}.chip:hover{transform:translateY(-2px);border-color:#ec4899}
+.gallery img,.shot{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.gallery figure{overflow:hidden}.gallery figure:hover img{transform:scale(1.04)}
+video{border-radius:18px;box-shadow:0 24px 50px rgba(59,18,48,.18);max-width:100%}
+table tr{transition:background .2s}tbody tr:hover,tr:hover{background:rgba(236,72,153,.06)}
+.reveal{filter:blur(6px)}.reveal.visible{filter:blur(0)}
+#back-top{position:fixed;left:18px;bottom:18px;z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid rgba(236,72,153,.4);background:rgba(255,255,255,.75);backdrop-filter:blur(14px);color:#9d2468;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:.35s;box-shadow:0 12px 28px rgba(59,18,48,.18)}
+#back-top.show{opacity:1;pointer-events:auto;transform:none}
+#back-top:hover{transform:translateY(-3px)}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(236,72,153,.55);outline-offset:3px;border-radius:8px}
+@media(max-width:760px){.hero{gap:28px}section{padding:48px 0}.btn{padding:14px 20px}}
+@media(prefers-reduced-motion:reduce){.hero img,.marquee-track,.badge .pulse{animation:none}.reveal{filter:none}}
 </style></head><body>
 <div id="cursor-glow" aria-hidden="true"></div><div id="cursor-dot" aria-hidden="true"></div>
 <div id="scroll-progress" aria-hidden="true"></div>
 <header><div class="wrap"><nav><b>Asad Ullah</b><div><a href="#skills">Skills</a><a href="#social">Social Media</a><a href="#work">Work</a><a href="#glowpaw">GlowPaw</a><a href="#video">Video Editing</a><a href="#certificates">Certificates</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav></div></header>
 <main class="wrap">
 <section class="hero reveal"><div>
-<p class="badge">&#9679; 🌍 Open to Remote Work Worldwide</p>
+<p class="badge"><span class="pulse"></span> 🌍 Open to Remote Work Worldwide</p>
 <h1>I Bring You <span>Customers &amp; Clients</span> — Social Media, Video, SEO &amp; Websites.</h1>
 <p class="tag">I help businesses, stores and brands grow: social media that brings buyers and clients, hook-first videos, SEO that ranks, customized websites, Amazon/Shopify support — plus medical billing, Excel/Office and safety support.</p>
 <div class="chips" aria-label="Top skills"><span class="chip hot">Social Media Management</span><span class="chip hot">Video Editing</span><span class="chip hot">SEO</span><span class="chip hot">Customized Website Creation</span><span class="chip hot">Bringing Buyers</span><span class="chip hot">Bringing Clients</span><span class="chip">Amazon / Shopify VA</span><span class="chip">Medical Billing</span><span class="chip">Excel / Office</span><span class="chip">Safety</span></div>
@@ -498,5 +539,10 @@ main,footer{position:relative;z-index:2}
     card.addEventListener("pointerleave",function(){card.style.transform="";});
   });
 })();
+</script>
+<script>
+(function(){var b=document.createElement("button");b.id="back-top";b.type="button";b.setAttribute("aria-label","Back to top");b.textContent="\u2191";document.body.appendChild(b);
+addEventListener("scroll",function(){b.classList.toggle("show",scrollY>700)},{passive:true});
+b.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});})();
 </script>
 </body></html>
