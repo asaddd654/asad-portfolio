@@ -114,7 +114,26 @@ header.scrolled nav{padding:7px 0}header.scrolled nav b{font-size:17px;transform
 }
 @media(prefers-reduced-motion:reduce){.tab-panel.active{animation:none}.acc-panel{transition:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html.anim-ready .reveal{opacity:1;transform:none}}
+/* === VISIBLE GLASS + GLOW UPGRADE (16 Dec) === */
+body{background:linear-gradient(125deg,#ffe4f1,#fff7fb 30%,#fde7ff 55%,#e0f7ff 80%,#fff0f6);background-size:300% 300%;animation:gradientMove 16s ease infinite}
+@keyframes gradientMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+#cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(236,72,153,.34) 0%,rgba(168,85,247,.20) 34%,rgba(56,189,248,.10) 55%,transparent 72%);mix-blend-mode:multiply;transition:opacity .3s}
+#cursor-dot{position:fixed;width:18px;height:18px;border-radius:50%;pointer-events:none;z-index:60;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 22%,#ec4899 45%,rgba(236,72,153,0) 72%);box-shadow:0 0 18px 8px rgba(236,72,153,.55),0 0 42px 18px rgba(168,85,247,.28)}
+header{background:rgba(255,255,255,.42)!important;backdrop-filter:blur(22px) saturate(1.7)!important;-webkit-backdrop-filter:blur(22px) saturate(1.7)!important;border-bottom:1px solid rgba(255,255,255,.75);box-shadow:0 10px 40px rgba(190,24,93,.14)}
+header.scrolled{background:rgba(255,240,246,.58)!important}
+.card,.stat,.gallery figure,.showcase,.estimate-box,.acc-item,.badge,.chip,table{background:rgba(255,255,255,.46)!important;backdrop-filter:blur(18px) saturate(1.55);-webkit-backdrop-filter:blur(18px) saturate(1.55);border:1px solid rgba(255,255,255,.82)!important;box-shadow:0 18px 45px rgba(190,24,93,.13),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(236,72,153,.08)!important;position:relative;overflow:hidden}
+.card:before,.stat:before,.gallery figure:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(236,72,153,.26),rgba(168,85,247,.13) 42%,transparent 68%);opacity:0;transition:opacity .25s}
+.card:hover:before,.stat:hover:before,.gallery figure:hover:before{opacity:1}
+.card:hover,.stat:hover,.gallery figure:hover{border-color:rgba(236,72,153,.75)!important;box-shadow:0 26px 60px rgba(219,39,119,.28),0 0 0 1px rgba(236,72,153,.35),0 0 34px rgba(236,72,153,.24),inset 0 1px 0 #fff!important}
+.hero{position:relative;z-index:2}.hero img{border:4px solid rgba(255,255,255,.9);box-shadow:0 0 0 12px rgba(255,255,255,.35),0 28px 70px rgba(219,39,119,.38),0 0 70px rgba(236,72,153,.42)!important}
+.stat b{background:linear-gradient(90deg,#db2777,#a855f7,#0ea5e9,#db2777);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;text-shadow:none}
+.btn{box-shadow:0 14px 34px rgba(219,39,119,.24),inset 0 1px 0 rgba(255,255,255,.7)}.btn:hover{box-shadow:0 20px 44px rgba(219,39,119,.38),0 0 30px rgba(236,72,153,.38)}
+h2 span{background:linear-gradient(90deg,#db2777,#a855f7,#ec4899);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+main,footer{position:relative;z-index:2}
+@media(max-width:760px){#cursor-glow,#cursor-dot{display:none}.card,.stat,.gallery figure{backdrop-filter:blur(12px)}}
+@media(prefers-reduced-motion:reduce){body{animation:none}#cursor-glow,#cursor-dot{display:none}}
 </style></head><body>
+<div id="cursor-glow" aria-hidden="true"></div><div id="cursor-dot" aria-hidden="true"></div>
 <div id="scroll-progress" aria-hidden="true"></div>
 <header><div class="wrap"><nav><b>Asad Ullah</b><div><a href="#skills">Skills</a><a href="#social">Social Media</a><a href="#work">Work</a><a href="#glowpaw">GlowPaw</a><a href="#video">Video Editing</a><a href="#certificates">Certificates</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav></div></header>
 <main class="wrap">
@@ -456,6 +475,28 @@ header.scrolled nav{padding:7px 0}header.scrolled nav b{font-size:17px;transform
   }
   [website,videos,smm,maint].forEach(function(el){el.addEventListener("input",updateEstimate);el.addEventListener("change",updateEstimate)});
   updateEstimate();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  if(reduced||!fine) return;
+  var glow=document.getElementById("cursor-glow"),dot=document.getElementById("cursor-dot");
+  var tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty;
+  addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;if(dot){dot.style.left=tx+"px";dot.style.top=ty+"px";}},{passive:true});
+  (function loop(){x+=(tx-x)*.09;y+=(ty-y)*.09;if(glow){glow.style.left=x+"px";glow.style.top=y+"px";}requestAnimationFrame(loop);})();
+  document.querySelectorAll(".card,.stat,.gallery figure").forEach(function(card){
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+      card.style.setProperty("--mx",(px/r.width*100)+"%");
+      card.style.setProperty("--my",(py/r.height*100)+"%");
+      var rx=((py/r.height)-.5)*-8,ry=((px/r.width)-.5)*10;
+      card.style.transform="perspective(800px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-6px) scale(1.015)";
+    });
+    card.addEventListener("pointerleave",function(){card.style.transform="";});
+  });
 })();
 </script>
 </body></html>
