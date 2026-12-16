@@ -48,7 +48,74 @@ footer{border-top:1px solid #1e293b;padding:32px 0;text-align:center;color:var(-
 .gallery figcaption{color:var(--muted);font-size:14px;margin-top:10px}
 ul.tick{list-style:none;color:var(--muted);font-size:15px}ul.tick li{padding:5px 0 5px 24px;position:relative}
 ul.tick li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}.hero img{animation:float 4s ease-in-out infinite}.btn.wa{animation:pulse 2s infinite}figure video{transition:.3s}figure video:hover{transform:scale(1.02)}</style></head><body>
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}.hero img{animation:float 4s ease-in-out infinite}.btn.wa{animation:pulse 2s infinite}figure video{transition:.3s}figure video:hover{transform:scale(1.02)}
+/* Animation upgrade: patterns adapted from MIT-licensed GSAP Skills + Simplefolio.
+   Content is visible by default; JS/GSAP only enhances it. */
+body{overflow-x:hidden;background:linear-gradient(180deg,#fff0f6 0%,#fff7fb 45%,#fff0f6 100%)}
+body:before,body:after{content:"";position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(70px);opacity:.38;pointer-events:none;z-index:-1}
+body:before{background:#f9a8d4;top:-160px;left:-140px;animation:drift 14s ease-in-out infinite alternate}
+body:after{background:#fda4af;right:-170px;bottom:-190px;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(70px,45px) scale(1.12)}}
+#scroll-progress{position:fixed;inset:0 auto auto 0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#25d366,#ec4899,#db2777);z-index:50}
+header{transition:box-shadow .3s ease,background .3s ease}header.scrolled{box-shadow:0 12px 35px rgba(190,24,93,.14)}
+nav a{position:relative;padding:4px 0}nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:#db2777;transform:scaleX(0);transform-origin:right;transition:transform .3s ease}nav a:hover:after,nav a:focus-visible:after{transform:scaleX(1);transform-origin:left}
+.hero{position:relative}.hero h1 span{background:linear-gradient(90deg,#db2777,#ec4899,#f472b6,#db2777);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.hero img{box-shadow:0 24px 60px rgba(219,39,119,.28),0 0 0 10px rgba(249,168,212,.22)}
+.btn{position:relative;overflow:hidden;will-change:transform}.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.45) 50%,transparent 75%);transform:translateX(-120%);transition:transform .65s ease}.btn:hover:before{transform:translateX(120%)}
+.chip{transition:transform .25s ease,background .25s ease,border-color .25s ease}.chip:hover{transform:translateY(-3px) rotate(-1deg);background:#fff;border-color:#ec4899}
+.card,.stat,.gallery figure{transform-style:preserve-3d;will-change:transform;box-shadow:0 8px 28px rgba(190,24,93,.05)}
+.card:hover,.gallery figure:hover{box-shadow:0 20px 45px rgba(190,24,93,.15)}
+.gallery img,.gallery video{transition:transform .45s ease}.gallery figure:hover img{transform:scale(1.035)}
+.reveal{opacity:1;transform:none;transition:none}
+html.anim-ready .reveal:not(.hero){opacity:0;transform:translateY(30px)}
+html.anim-ready .reveal:not(.hero).visible{opacity:1;transform:none;transition:opacity .75s ease,transform .75s cubic-bezier(.22,1,.36,1)}
+a:focus-visible,video:focus-visible{outline:3px solid #db2777;outline-offset:3px}
+.float-wa{animation:float 3.5s ease-in-out infinite}
+
+/* WhatsApp animation prompts: interactive tabs, estimator, accordion, tactile UI */
+header{backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
+nav{transition:padding .35s cubic-bezier(.22,1,.36,1)}nav b{transition:font-size .35s ease,transform .35s ease;transform-origin:left center}
+header.scrolled{background:rgba(255,240,246,.82);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+header.scrolled nav{padding:7px 0}header.scrolled nav b{font-size:17px;transform:scale(.96)}
+.btn:active,.tab-btn:active,.acc-btn:active,.filter-btn:active{transform:scale(.965)!important}
+.showcase{background:rgba(255,255,255,.72);border:1px solid #fbcfe8;border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(190,24,93,.10);overflow:hidden}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.tab-btn,.filter-btn{appearance:none;border:1px solid #f9a8d4;background:#fff;color:#831843;border-radius:999px;padding:11px 17px;font:700 14px Poppins,sans-serif;cursor:pointer;transition:transform .18s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
+.tab-btn:hover,.filter-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(190,24,93,.14)}
+.tab-btn[aria-selected="true"],.filter-btn.active{background:linear-gradient(90deg,#ec4899,#db2777);color:#fff;border-color:transparent;box-shadow:0 12px 28px rgba(219,39,119,.28)}
+.tab-panel{display:none;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.tab-panel.active{display:grid;animation:panelIn .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.tab-panel img,.tab-panel video{width:100%;max-height:420px;object-fit:cover;border-radius:18px;border:2px solid #f9a8d4;box-shadow:0 18px 45px rgba(190,24,93,.16)}
+.tab-panel h3{font-size:26px;margin-bottom:8px}.tab-panel p{color:var(--muted)}
+.estimator{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:22px}
+.estimate-box{background:#fff;border:1px solid #fbcfe8;border-radius:20px;padding:20px}
+.estimate-box label{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #ffe4ef;font-weight:600}
+.estimate-box input[type="checkbox"]{width:21px;height:21px;accent-color:#db2777}
+.estimate-box input[type="range"]{width:150px;accent-color:#db2777}
+.estimate-total{background:linear-gradient(145deg,#831843,#db2777);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:center;min-height:190px}
+.estimate-total strong{font-size:clamp(34px,6vw,52px);line-height:1.05;transition:transform .2s ease}.estimate-total strong.pop{transform:scale(1.045)}
+.estimate-total small{opacity:.88}.accordion{margin-top:22px;display:grid;gap:10px}
+.acc-item{background:#fff;border:1px solid #fbcfe8;border-radius:16px;overflow:hidden}
+.acc-btn{width:100%;border:0;background:transparent;padding:17px 19px;text-align:left;font:700 15px Poppins,sans-serif;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;gap:14px;transition:background .25s ease,transform .18s ease}
+.acc-btn:hover{background:#fff7fb}.acc-icon{color:#db2777;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.acc-item.open .acc-icon{transform:rotate(45deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1)}
+.acc-panel p{padding:0 19px 18px;color:var(--muted)}
+.skill-filter{margin:0 0 18px}
+.card.hide-card{display:none}
+@media(max-width:760px){
+ .tab-panel,.estimator{grid-template-columns:1fr}.showcase{padding:17px;border-radius:19px}
+ body:before,body:after{display:none}.hero img,.float-wa,.btn.wa{animation:none}
+ .card,.stat,.gallery figure,.btn{will-change:auto}
+ header{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+ nav a{margin-left:10px}.estimate-box input[type="range"]{width:112px}
+}
+@media(prefers-reduced-motion:reduce){.tab-panel.active{animation:none}.acc-panel{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html.anim-ready .reveal{opacity:1;transform:none}}
+</style></head><body>
+<div id="scroll-progress" aria-hidden="true"></div>
 <header><div class="wrap"><nav><b>Asad Ullah</b><div><a href="#skills">Skills</a><a href="#social">Social Media</a><a href="#work">Work</a><a href="#glowpaw">GlowPaw</a><a href="#video">Video Editing</a><a href="#certificates">Certificates</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav></div></header>
 <main class="wrap">
 <section class="hero reveal"><div>
@@ -64,20 +131,51 @@ ul.tick li:before{content:"✓";position:absolute;left:0;color:var(--accent);fon
 <div class="stat"><b>92</b>Certificates</div><div class="stat"><b>5 yrs</b>E-Commerce</div><div class="stat"><b>4 yrs</b>Video Editing</div><div class="stat"><b>1 yr</b>Medical Billing</div><div class="stat"><b>C2</b>English EF SET 95/100</div>
 </div></section>
 
-<section id="skills" class="reveal"><h2>✨ My <span>Skills</span></h2><p class="sub">One person, complete digital + office support for your business.</p><div class="grid">
-<div class="card"><h3>Social Media Management</h3><p>Content that brings customers: reels, shorts, captions, posting plans for TikTok, YouTube, Instagram &amp; Facebook.</p></div>
-<div class="card"><h3>Video Editing</h3><p>Adobe Premiere Pro &amp; After Effects, CapCut. Hook-first shorts, bold subtitles, thumbnails that get clicks.</p></div>
-<div class="card"><h3>SEO</h3><p>Keyword research, on-page &amp; technical SEO, AI search optimization. Semrush, Google Ads, GA4 &amp; Meta certified.</p></div>
-<div class="card"><h3>Customized Website Creation</h3><p>Fast, customized business and product websites with WhatsApp ordering, SEO basics and a free preview — like the GlowPaw store below.</p></div>
-<div class="card"><h3>Bringing Buyers</h3><p>Product content, ads and outreach that turn viewers into enquiries and buyers for stores and exporters.</p></div>
-<div class="card"><h3>Bringing Clients</h3><p>Lead-focused social media, offers and CTAs that bring real clients to local and international businesses.</p></div>
-<div class="card"><h3>Amazon &amp; Shopify VA</h3><p>Listing optimization, A+ Content, keyword research, store management, product research — Amazon FBA since 2023.</p></div>
-<div class="card"><h3>Medical Billing</h3><p>Charge entry, claims, AR follow-up, denial handling, eligibility checks. PMTAC Islamabad experience, HIPAA basics certified.</p></div>
-<div class="card"><h3>Excel / Office</h3><p>Excel, Word, PowerPoint, PDF management, data entry and reports — Simplilearn certified.</p></div>
-<div class="card"><h3>Safety</h3><p>Oregon OSHA &amp; WorkSafeBC trained, ISO 14001 employee training. Safety documentation and compliance support.</p></div>
-<div class="card"><h3>AI &amp; Content</h3><p>AI tools for content, images and workflow speed — Elements of AI (2 ECTS), IBM AI Fundamentals.</p></div>
+<section id="skills" class="reveal"><h2>✨ My <span>Skills</span></h2><p class="sub">One person, complete digital + office support for your business.</p>
+<div class="tabs skill-filter" aria-label="Filter skills"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="growth">Growth</button><button class="filter-btn" data-filter="creative">Creative</button><button class="filter-btn" data-filter="operations">Operations</button></div><div class="grid" id="skills-grid">
+<div class="card skill-card" data-category="growth"><h3>Social Media Management</h3><p>Content that brings customers: reels, shorts, captions, posting plans for TikTok, YouTube, Instagram &amp; Facebook.</p></div>
+<div class="card skill-card" data-category="creative"><h3>Video Editing</h3><p>Adobe Premiere Pro &amp; After Effects, CapCut. Hook-first shorts, bold subtitles, thumbnails that get clicks.</p></div>
+<div class="card skill-card" data-category="growth"><h3>SEO</h3><p>Keyword research, on-page &amp; technical SEO, AI search optimization. Semrush, Google Ads, GA4 &amp; Meta certified.</p></div>
+<div class="card skill-card" data-category="creative"><h3>Customized Website Creation</h3><p>Fast, customized business and product websites with WhatsApp ordering, SEO basics and a free preview — like the GlowPaw store below.</p></div>
+<div class="card skill-card" data-category="growth"><h3>Bringing Buyers</h3><p>Product content, ads and outreach that turn viewers into enquiries and buyers for stores and exporters.</p></div>
+<div class="card skill-card" data-category="growth"><h3>Bringing Clients</h3><p>Lead-focused social media, offers and CTAs that bring real clients to local and international businesses.</p></div>
+<div class="card skill-card" data-category="operations"><h3>Amazon &amp; Shopify VA</h3><p>Listing optimization, A+ Content, keyword research, store management, product research — Amazon FBA since 2023.</p></div>
+<div class="card skill-card" data-category="operations"><h3>Medical Billing</h3><p>Charge entry, claims, AR follow-up, denial handling, eligibility checks. PMTAC Islamabad experience, HIPAA basics certified.</p></div>
+<div class="card skill-card" data-category="operations"><h3>Excel / Office</h3><p>Excel, Word, PowerPoint, PDF management, data entry and reports — Simplilearn certified.</p></div>
+<div class="card skill-card" data-category="operations"><h3>Safety</h3><p>Oregon OSHA &amp; WorkSafeBC trained, ISO 14001 employee training. Safety documentation and compliance support.</p></div>
+<div class="card skill-card" data-category="creative"><h3>AI &amp; Content</h3><p>AI tools for content, images and workflow speed — Elements of AI (2 ECTS), IBM AI Fundamentals.</p></div>
 </div></section>
 
+
+<section id="showcase" class="reveal"><h2>🚀 Interactive <span>Showcase &amp; Pricing</span></h2><p class="sub">Tap a service, filter the work, and estimate your starting budget instantly.</p>
+<div class="showcase">
+<div class="tabs" role="tablist" aria-label="Service showcase">
+<button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-video">Video Editing</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="panel-website">Websites</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="panel-social">Social Media</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="panel-store">Shopify / Amazon</button>
+</div>
+<div class="tab-panel active" id="panel-video" role="tabpanel"><div><h3>Hook-first videos that stop the scroll</h3><p>Amazing short videos, bold subtitles, strong thumbnails and content made to bring clients and sales.</p><p style="margin-top:14px"><a class="btn wa" href="#video">Watch My Edits</a></p></div><video controls preload="none" playsinline src="assets/video-3.mp4" aria-label="Asad video editing sample"></video></div>
+<div class="tab-panel" id="panel-website" role="tabpanel"><div><h3>Websites with prices, videos &amp; animation</h3><p>Fast business, property and product websites with WhatsApp contact, SEO basics and a professional new look.</p><p style="margin-top:14px"><a class="btn mail" href="#website">See Website Example</a></p></div><video controls preload="none" playsinline src="assets/website-example.mp4" aria-label="Website example video"></video></div>
+<div class="tab-panel" id="panel-social" role="tabpanel"><div><h3>Full social media management</h3><p>Content, posting, captions, offers and CTAs across TikTok, YouTube, Instagram and Facebook — focused on customers, not vanity posts.</p><p style="margin-top:14px"><a class="btn wa" href="#social">Grow My Social Media</a></p></div><img src="assets/glowpaw-demo.gif" alt="Animated social media product demo" loading="lazy"></div>
+<div class="tab-panel" id="panel-store" role="tabpanel"><div><h3>Shopify &amp; Amazon store support</h3><p>Product pages, listing images, A+ Content style creatives and store management that helps turn viewers into buyers.</p><p style="margin-top:14px"><a class="btn mail" href="#glowpaw">See GlowPaw Work</a></p></div><img src="assets/glowpaw-aplus-1.png" alt="GlowPaw A plus content sample" loading="lazy"></div>
+
+<div class="estimator" aria-label="Instant pricing estimator">
+<div class="estimate-box"><h3>Instant Budget Estimator</h3>
+<label><span>Customized website</span><span>USD 500 <input id="est-website" type="checkbox" checked></span></label>
+<label><span>Videos <output id="est-video-count">2</output></span><input id="est-videos" type="range" min="0" max="20" step="2" value="2"></label>
+<label><span>Social media management / month</span><span>USD 1,850 <input id="est-smm" type="checkbox"></span></label>
+<label><span>Website maintenance after free period / month</span><span>USD 45 <input id="est-maintenance" type="checkbox"></span></label>
+</div>
+<div class="estimate-total"><small>Estimated starting total</small><strong id="est-total">USD 620</strong><small id="est-note">Website + 2 videos. Final quote depends on your exact work.</small><a class="btn wa" id="est-wa" style="margin-top:16px;text-align:center" target="_blank" rel="noopener" href="https://wa.me/923105455136">Send This Estimate on WhatsApp</a></div>
+</div>
+
+<div class="accordion">
+<div class="acc-item"><button class="acc-btn" aria-expanded="false">How do we start?<span class="acc-icon">+</span></button><div class="acc-panel"><p>Send your business, product or property details on WhatsApp. I will suggest the best video, social media or website plan for your goal.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false">Can you manage everything?<span class="acc-icon">+</span></button><div class="acc-panel"><p>Yes — amazing videos, full social media management, website or Shopify store management, SEO basics and content that brings clients and sales.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false">What is included in the website offer?<span class="acc-icon">+</span></button><div class="acc-panel"><p>A customized website for USD 500, with 2 months maintenance free, then USD 45 per month if you want ongoing maintenance.</p></div></div>
+</div>
+</div></section>
 <section id="work" class="reveal"><h2>💼 Previous <span>Work</span></h2><p class="sub">Real projects, real results.</p><div class="grid">
 <div class="card"><h3>WEBORA</h3><p>My digital services brand: websites, social media and video ads for local and international clients.</p></div>
 <div class="card"><h3>GlowPaw Store</h3><p>Pet-products e-commerce store: product pages, listing images and A+ Content style creatives.</p></div>
@@ -153,7 +251,211 @@ ul.tick li:before{content:"✓";position:absolute;left:0;color:var(--accent);fon
 </main>
 <footer><div class="wrap">&copy; 2026 Asad Ullah · Social Media Management · Video Editing · SEO · Websites · Bringing Buyers &amp; Clients · Amazon/Shopify VA · Medical Billing</div></footer>
 <a class="float-wa" href="https://wa.me/923105455136" target="_blank" rel="noopener">WhatsApp</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script></body></html>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var header = document.querySelector("header");
+  var progress = document.getElementById("scroll-progress");
+
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if(progress) progress.style.transform = "scaleX(" + ratio + ")";
+    if(header) header.classList.toggle("scrolled", window.scrollY > 12);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  function showAll(){
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("visible"); });
+  }
+
+  function animateCounters(){
+    document.querySelectorAll(".stat b").forEach(function(el){
+      var original = el.textContent.trim();
+      var match = original.match(/^(\d+)(.*)$/);
+      if(!match || reduced) return;
+      var target = parseInt(match[1], 10), suffix = match[2] || "";
+      var start = null, duration = 1100;
+      function frame(now){
+        if(!start) start = now;
+        var p = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if(p < 1) requestAnimationFrame(frame);
+        else el.textContent = original;
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  var countersStarted = false;
+  function startCountersOnce(){
+    if(countersStarted) return;
+    countersStarted = true;
+    animateCounters();
+  }
+
+  if(reduced){
+    showAll();
+    return;
+  }
+
+  document.documentElement.classList.add("anim-ready");
+
+  if(window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ignoreMobileResize:true});
+
+    // Hero timeline: staggered entrance without changing any copy.
+    gsap.timeline({defaults:{ease:"power3.out"}})
+      .from("header", {y:-24, autoAlpha:0, duration:.65})
+      .from(".hero .badge", {y:18, autoAlpha:0, duration:.55}, "-=.25")
+      .from(".hero h1", {y:34, autoAlpha:0, duration:.8}, "-=.3")
+      .from(".hero .tag", {y:24, autoAlpha:0, duration:.65}, "-=.45")
+      .from(".hero .chip", {y:16, autoAlpha:0, duration:.45, stagger:.045}, "-=.35")
+      .from(".hero .btn", {y:18, autoAlpha:0, duration:.5, stagger:.08}, "-=.25")
+      .from(".hero img", {scale:.88, autoAlpha:0, duration:.9, ease:"back.out(1.5)"}, "-=.75")
+      .add(function(){ document.querySelector(".hero").classList.add("visible"); });
+
+    // Section reveals, once, in page order.
+    gsap.utils.toArray("main section.reveal:not(.hero)").forEach(function(section, index){
+      gsap.to(section, {
+        opacity:1,
+        y:0,
+        duration:.85,
+        ease:"power3.out",
+        scrollTrigger:{
+          trigger:section,
+          start:"top 86%",
+          once:true,
+          refreshPriority:index,
+          onEnter:function(){
+            section.classList.add("visible");
+            if(section.querySelector(".stats")) startCountersOnce();
+          }
+        }
+      });
+    });
+
+    // Staggered cards/stats/gallery items, batched like the Simplefolio pattern.
+    var items = gsap.utils.toArray(".card, .stat, .gallery figure");
+    gsap.set(items, {autoAlpha:0, y:28});
+    ScrollTrigger.batch(items, {
+      start:"top 90%",
+      once:true,
+      interval:.08,
+      batchMax:4,
+      onEnter:function(batch){
+        gsap.to(batch, {
+          autoAlpha:1,
+          y:0,
+          duration:.7,
+          ease:"power3.out",
+          stagger:.09,
+          overwrite:true,
+          clearProps:"opacity,visibility"
+        });
+      }
+    });
+
+    // Gentle hero-photo parallax — desktop/fine-pointer only for mobile performance.
+    if(window.innerWidth > 760 && finePointer) gsap.to(".hero img", {
+      y:28,
+      ease:"none",
+      scrollTrigger:{trigger:".hero", start:"top top", end:"bottom top", scrub:.6}
+    });
+
+    window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
+  } else {
+    // Fallback if the CDN is unavailable: content still reveals normally.
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("visible");
+          if(entry.target.querySelector(".stats")) startCountersOnce();
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  }
+
+  if(finePointer){
+    // Subtle 3D tilt on cards and gallery items.
+    document.querySelectorAll(".card, .gallery figure").forEach(function(card){
+      card.addEventListener("pointermove", function(event){
+        var r = card.getBoundingClientRect();
+        var x = (event.clientX - r.left) / r.width - .5;
+        var y = (event.clientY - r.top) / r.height - .5;
+        card.style.transform = "perspective(850px) rotateX(" + (-y * 5) + "deg) rotateY(" + (x * 6) + "deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+
+    // Magnetic pull for primary buttons.
+    document.querySelectorAll(".btn").forEach(function(btn){
+      btn.addEventListener("pointermove", function(event){
+        var r = btn.getBoundingClientRect();
+        var x = event.clientX - r.left - r.width / 2;
+        var y = event.clientY - r.top - r.height / 2;
+        btn.style.transform = "translate(" + x * .12 + "px," + (y * .18 - 2) + "px)";
+      });
+      btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var tabs=[].slice.call(document.querySelectorAll(".tab-btn"));
+  tabs.forEach(function(btn){btn.addEventListener("click",function(){
+    tabs.forEach(function(b){b.setAttribute("aria-selected","false")});
+    btn.setAttribute("aria-selected","true");
+    document.querySelectorAll(".tab-panel").forEach(function(p){p.classList.toggle("active",p.id===btn.dataset.tab)});
+  });});
+
+  var filters=[].slice.call(document.querySelectorAll(".filter-btn"));
+  filters.forEach(function(btn){btn.addEventListener("click",function(){
+    filters.forEach(function(b){b.classList.remove("active")});btn.classList.add("active");
+    document.querySelectorAll(".skill-card").forEach(function(card){
+      card.classList.toggle("hide-card",btn.dataset.filter!=="all"&&card.dataset.category!==btn.dataset.filter);
+    });
+    if(window.ScrollTrigger) ScrollTrigger.refresh();
+  });});
+
+  document.querySelectorAll(".acc-item").forEach(function(item){
+    var btn=item.querySelector(".acc-btn"),panel=item.querySelector(".acc-panel");
+    btn.addEventListener("click",function(){
+      var open=item.classList.toggle("open");
+      btn.setAttribute("aria-expanded",open?"true":"false");
+      panel.style.maxHeight=open?panel.scrollHeight+"px":"0px";
+    });
+  });
+
+  var website=document.getElementById("est-website"),videos=document.getElementById("est-videos"),
+      smm=document.getElementById("est-smm"),maint=document.getElementById("est-maintenance"),
+      total=document.getElementById("est-total"),count=document.getElementById("est-video-count"),
+      note=document.getElementById("est-note"),wa=document.getElementById("est-wa");
+  function money(n){return "USD "+n.toLocaleString("en-US")}
+  function updateEstimate(){
+    var v=parseInt(videos.value,10)||0,parts=[],sum=0;
+    if(website.checked){sum+=500;parts.push("website")}
+    if(v>0){sum+=v*60;parts.push(v+" videos")}
+    if(smm.checked){sum+=1850;parts.push("social media management")}
+    if(maint.checked){sum+=45;parts.push("maintenance")}
+    count.textContent=v;total.textContent=money(sum);
+    total.classList.remove("pop");void total.offsetWidth;total.classList.add("pop");
+    note.textContent=(parts.length?parts.join(" + "):"Select a service")+". Final quote depends on your exact work.";
+    wa.href="https://wa.me/923105455136?text="+encodeURIComponent("Hi Asad, my portfolio estimate is "+money(sum)+" for "+(parts.join(", ")||"your services")+". Please guide me.");
+  }
+  [website,videos,smm,maint].forEach(function(el){el.addEventListener("input",updateEstimate);el.addEventListener("change",updateEstimate)});
+  updateEstimate();
+})();
+</script>
+</body></html>
